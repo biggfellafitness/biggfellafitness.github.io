@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bigg Bowls — Bigg Fella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#f6f2ee;
+  --red:#ba2f36;
+  --red-dark:#8a1a20;
+  --red-light:#f7e0e1;
+  --navy:#051029;
+  --navy-mid:#0d1f45;
+  --muted:#9aa0ab;
+  --border:#e2ddd8;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Overpass',sans-serif;background:var(--cream);color:var(--navy);line-height:1.6;}
+
+/* NAV */
+nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;}
+.nav-brand{font-size:15px;font-weight:700;color:var(--cream);letter-spacing:0.04em;text-transform:uppercase;}
+.nav-brand span{color:var(--red);}
+.nav-cta{background:var(--red);color:var(--cream);border:none;border-radius:6px;padding:7px 16px;font-size:13px;font-weight:600;font-family:'Overpass',sans-serif;cursor:pointer;text-decoration:none;}
+.nav-cta:hover{background:var(--red-dark);}
+
+/* HERO */
+.hero{background:var(--navy);padding:4rem 2rem 3.5rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 60% 0%,rgba(186,47,54,0.18) 0%,transparent 60%);pointer-events:none;}
+.hero-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;border:1px solid rgba(186,47,54,0.4);padding:4px 14px;border-radius:20px;}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;color:var(--cream);line-height:1.08;margin-bottom:1.25rem;max-width:700px;margin-left:auto;margin-right:auto;}
+.hero h1 em{color:var(--red);font-style:normal;}
+.hero-sub{font-size:1.05rem;font-weight:300;color:#a8b2c1;max-width:520px;margin:0 auto 2rem;line-height:1.7;}
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:2.5rem;}
+.eq-part{background:rgba(246,242,238,0.08);color:var(--cream);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:0.04em;border:1px solid rgba(246,242,238,0.15);}
+.eq-plus{color:var(--muted);font-size:14px;font-weight:300;}
+.eq-result{background:var(--red);color:var(--cream);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:0.04em;}
+.hero-scroll{font-size:12px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;}
+.hero-scroll::after{content:'↓';display:block;margin-top:4px;font-size:18px;}
+
+/* TRUST BAR */
+.trust{background:var(--red);padding:1rem 2rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.trust-item{font-size:12px;font-weight:600;color:var(--cream);letter-spacing:0.05em;text-transform:uppercase;opacity:0.9;}
+.trust-sep{width:4px;height:4px;border-radius:50%;background:rgba(246,242,238,0.4);}
+
+/* MAIN */
+.container{max-width:820px;margin:0 auto;padding:3rem 1.5rem;}
+
+/* WHAT IS */
+.what-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin-bottom:4rem;}
+@media(max-width:600px){.what-grid{grid-template-columns:1fr;}}
+.what-text .eyebrow{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem;}
+.what-text h2{font-size:1.9rem;font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:1rem;}
+.what-text p{font-size:.95rem;font-weight:300;color:#444;line-height:1.75;margin-bottom:.75rem;}
+.what-callout{background:var(--navy);border-radius:14px;padding:1.75rem;color:var(--cream);}
+.what-callout .big{font-size:3rem;font-weight:900;color:var(--red);line-height:1;}
+.what-callout .big-label{font-size:13px;font-weight:300;color:var(--muted);margin-top:4px;margin-bottom:1.25rem;}
+.what-callout .stat-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.what-callout .stat-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;}
+.what-callout .stat-text{font-size:13px;font-weight:300;color:#c8d0db;}
+
+/* BUILDER */
+.builder-section{margin-bottom:4rem;}
+.section-header{text-align:center;margin-bottom:2rem;}
+.section-header .eyebrow{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);margin-bottom:.5rem;}
+.section-header h2{font-size:1.9rem;font-weight:900;color:var(--navy);line-height:1.15;}
+.section-header p{font-size:.9rem;font-weight:300;color:#666;margin-top:.5rem;}
+
+/* INGREDIENT COLS */
+.ing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+@media(max-width:640px){.ing-grid{grid-template-columns:1fr 1fr;}}
+.ing-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.875rem;}
+.ing-card-head{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.ing-card-head h3{font-size:13px;font-weight:700;color:var(--navy);font-family:'Overpass',sans-serif;}
+.ing-card-head .ic{font-size:15px;color:var(--red);}
+.ing-sub{font-size:11px;font-weight:300;color:#999;margin-bottom:9px;}
+.tag-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--cream);color:#666;transition:all 0.12s;user-select:none;font-family:'Overpass',sans-serif;}
+.tag:hover{border-color:var(--red);color:var(--red);}
+.tag.selected{background:var(--red-light);color:var(--red-dark);border-color:var(--red);}
+.tag.opt{border-style:dashed;}
+
+/* PREVIEW */
+.preview{background:var(--navy);border-radius:16px;padding:1.75rem;color:var(--cream);}
+.preview-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;gap:1rem;flex-wrap:wrap;}
+.preview-top h3{font-size:1rem;font-weight:700;color:var(--cream);}
+.preview-top p{font-size:12px;font-weight:300;color:var(--muted);margin-top:2px;}
+.cal-badge{background:var(--red);border-radius:10px;padding:10px 18px;text-align:center;min-width:100px;}
+.cal-num{font-size:2rem;font-weight:900;color:var(--cream);line-height:1;}
+.cal-lbl{font-size:10px;font-weight:600;color:rgba(246,242,238,0.7);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;}
+
+/* CALORIE BAR */
+.bar-wrap{margin-bottom:1.25rem;}
+.bar-track{height:8px;background:rgba(255,255,255,0.1);border-radius:4px;display:flex;overflow:hidden;gap:2px;}
+.bar-seg{height:100%;border-radius:2px;transition:width 0.35s ease;}
+.bar-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.bar-leg{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted);}
+.bar-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* MACROS */
+.macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem;}
+.macro-card{background:rgba(255,255,255,0.07);border-radius:8px;padding:.625rem;text-align:center;}
+.macro-num{font-size:1.3rem;font-weight:900;color:var(--cream);}
+.macro-lbl{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+
+/* BOWL ROWS */
+.bowl-rows{margin-bottom:1.25rem;}
+.bowl-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);}
+.bowl-row:last-child{border-bottom:none;}
+.bowl-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;}
+.bowl-dot.opt{background:rgba(255,255,255,0.2);}
+.bowl-lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;min-width:58px;}
+.bowl-val{font-size:13px;font-weight:400;color:var(--cream);flex:1;}
+.bowl-empty{color:rgba(255,255,255,0.25);font-style:italic;font-weight:300;}
+.bowl-cal{font-size:12px;font-weight:700;color:var(--red);}
+
+/* CTA AREA */
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-main{background:var(--red);color:var(--cream);border:none;border-radius:8px;padding:12px 22px;font-size:14px;font-weight:700;font-family:'Overpass',sans-serif;cursor:pointer;transition:background 0.15s;text-decoration:none;display:inline-block;}
+.btn-main:hover{background:var(--red-dark);}
+.btn-ghost{background:transparent;color:rgba(246,242,238,0.6);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:12px 22px;font-size:14px;font-weight:600;font-family:'Overpass',sans-serif;cursor:pointer;transition:all 0.15s;}
+.btn-ghost:hover{background:rgba(255,255,255,0.07);color:var(--cream);}
+
+/* RECIPES */
+.recipes-section{margin-bottom:4rem;}
+.recipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:560px){.recipe-grid{grid-template-columns:1fr;}}
+.recipe-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1rem 1.125rem;cursor:pointer;transition:border-color 0.15s,transform 0.1s;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.recipe-card:hover{border-color:var(--red);transform:translateY(-1px);}
+.recipe-card h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.recipe-card p{font-size:12px;font-weight:300;color:#888;}
+.recipe-cal-badge{background:var(--red-light);color:var(--red-dark);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0;}
+
+/* TIPS */
+.tips-section{margin-bottom:4rem;}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.5rem;}
+@media(max-width:560px){.tips-grid{grid-template-columns:1fr;}}
+.tip-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.125rem;}
+.tip-card h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.tip-card p{font-size:13px;font-weight:300;color:#555;line-height:1.65;}
+.tip-highlight{background:var(--navy);border-radius:12px;padding:1.5rem;margin-bottom:10px;grid-column:1/-1;}
+.tip-highlight p{font-size:1rem;font-weight:300;color:var(--cream);line-height:1.7;}
+.tip-highlight strong{color:var(--red);font-weight:700;}
+
+/* FOOTER */
+footer{background:var(--navy);padding:2rem;text-align:center;}
+footer p{font-size:13px;font-weight:300;color:var(--muted);}
+footer strong{color:var(--red);font-weight:700;}
+
+/* TAB BAR */
+.tab-bar{display:flex;gap:4px;margin-bottom:1.5rem;background:#ece8e3;border-radius:10px;padding:4px;}
+.tab{flex:1;padding:8px;text-align:center;font-size:13px;font-weight:600;font-family:'Overpass',sans-serif;cursor:pointer;border-radius:7px;color:#888;border:none;background:transparent;transition:all 0.15s;letter-spacing:0.02em;}
+.tab.active{background:#fff;color:var(--navy);border:1px solid var(--border);}
+.screen{display:none;}.screen.active{display:block;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Bigg <span>Fella</span></span>
+  <a class="nav-cta" href="#builder">Build your bowl</a>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">Bigg Fella Method</p>
+  <h1>How I eat <em>massive</em> near 1000 calorie meals, and still lose body fat.</h1>
+  <p class="hero-sub">Most diets fail for big guys because you’re trying to fuel a 250+lb frame on a 170lb diet, you know that's not going to work. The goal isn’t to eat as little as possible, it’s to put as much high-volume food on your plate as possible so you can kill cravings, protect your muscle, and consistently drop fat.</p>
+  <div class="eq">
+    <span class="eq-part">Protein</span>
+    <span class="eq-plus">+</span>
+    <span class="eq-part">Light Carb</span>
+    <span class="eq-plus">+</span>
+    <span class="eq-part">Starch</span>
+    <span class="eq-plus">+</span>
+    <span class="eq-part">Flavor</span>
+    <span class="eq-plus">=</span>
+    <span class="eq-result">Bigg Bowl</span>
+  </div>
+  <p class="hero-scroll">Start building</p>
+</section>
+
+<div style="background:var(--red);padding:.875rem 2rem;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;">
+  <span style="font-size:12px;font-weight:700;color:var(--cream);letter-spacing:0.06em;text-transform:uppercase;opacity:.9;">Volume eating</span>
+  <span style="width:4px;height:4px;border-radius:50%;background:rgba(246,242,238,0.4);flex-shrink:0;"></span>
+  <span style="font-size:12px;font-weight:700;color:var(--cream);letter-spacing:0.06em;text-transform:uppercase;opacity:.9;">Near 1000 calories</span>
+  <span style="width:4px;height:4px;border-radius:50%;background:rgba(246,242,238,0.4);flex-shrink:0;"></span>
+  <span style="font-size:12px;font-weight:700;color:var(--cream);letter-spacing:0.06em;text-transform:uppercase;opacity:.9;">Full for 8+ hours</span>
+  <span style="width:4px;height:4px;border-radius:50%;background:rgba(246,242,238,0.4);flex-shrink:0;"></span>
+  <span style="font-size:12px;font-weight:700;color:var(--cream);letter-spacing:0.06em;text-transform:uppercase;opacity:.9;">No calorie tracking</span>
+</div>
+
+<div class="container">
+
+  <!-- WHAT IS -->
+  <div class="what-grid reveal" style="margin-top:1rem;">
+    <div class="what-text">
+      <p class="eyebrow">What is a Bigg Bowl?</p>
+      <h2>Your new lunch. Every day.</h2>
+      <p>Bigg Bowls are interchangeable, filling meals built from a simple equation. They're the backbone of volume eating — and the reason you can eat more food on a fat loss plan than you did before it.</p>
+      <p>Pick one item from each column. Cook it. Eat it. Stay full for hours. That's it.</p>
+    </div>
+    <div class="what-callout">
+      <div class="big">~900</div>
+      <div class="big-label">calories per bowl</div>
+      <div class="stat-row"><div class="stat-dot"></div><span class="stat-text">Full for 8+ hours after eating</span></div>
+      <div class="stat-row"><div class="stat-dot"></div><span class="stat-text">High protein, high volume</span></div>
+      <div class="stat-row"><div class="stat-dot"></div><span class="stat-text">Endless ingredient combinations</span></div>
+      <div class="stat-row"><div class="stat-dot"></div><span class="stat-text">No calorie tracking required</span></div>
+    </div>
+  </div>
+
+  <!-- BUILDER -->
+  <div class="builder-section reveal" id="builder">
+    <div class="section-header">
+      <p class="eyebrow">Interactive Builder</p>
+      <h2>Build your Bigg Bowl</h2>
+      <p>Pick one from each column. Watch the calories stack up in real time.</p>
+    </div>
+
+    <div class="tab-bar">
+
+
+
+      <button class="tab active" onclick="showTab('builder')">Bowl Builder</button>
+      <button class="tab" onclick="showTab('recipes')">Proven Recipes</button>
+      <button class="tab" onclick="showTab('tips')">Pro Tips</button>
+    </div>
+
+    <div id="tab-builder" class="screen active">
+      <div class="ing-grid">
+        <div class="ing-card">
+          <div class="ing-card-head"><i class="ic ti ti-fish" aria-hidden="true"></i><h3>Protein</h3></div>
+          <p class="ing-sub">Always first</p>
+          <div class="tag-grid" id="tags-protein"></div>
+        </div>
+        <div class="ing-card">
+          <div class="ing-card-head"><i class="ic ti ti-leaf" aria-hidden="true"></i><h3>Light Carb</h3></div>
+          <p class="ing-sub">Fruits or veggies</p>
+          <div class="tag-grid" id="tags-carb"></div>
+        </div>
+        <div class="ing-card">
+          <div class="ing-card-head"><i class="ic ti ti-grain" aria-hidden="true"></i><h3>Starch</h3></div>
+          <p class="ing-sub">Optional — adds body</p>
+          <div class="tag-grid" id="tags-starch"></div>
+        </div>
+        <div class="ing-card">
+          <div class="ing-card-head"><i class="ic ti ti-flames" aria-hidden="true"></i><h3>Flavor</h3></div>
+          <p class="ing-sub">Non-negotiable</p>
+          <div class="tag-grid" id="tags-flavor"></div>
+        </div>
+      </div>
+
+      <div class="preview">
+        <div class="preview-top">
+          <div>
+            <h3>Your Bigg Bowl</h3>
+            <p>Estimated nutrition for this build</p>
+          </div>
+          <div class="cal-badge">
+            <div class="cal-num" id="total-cals">0</div>
+            <div class="cal-lbl">calories</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-track">
+            <div class="bar-seg" id="bar-protein" style="background:#ba2f36;width:0%;"></div>
+            <div class="bar-seg" id="bar-carb" style="background:#3a6bb5;width:0%;"></div>
+            <div class="bar-seg" id="bar-starch" style="background:#c47c28;width:0%;"></div>
+            <div class="bar-seg" id="bar-flavor" style="background:#6b9e6b;width:0%;"></div>
+          </div>
+          <div class="bar-legend">
+            <span class="bar-leg"><span class="bar-dot" style="background:#ba2f36;"></span>Protein</span>
+            <span class="bar-leg"><span class="bar-dot" style="background:#3a6bb5;"></span>Carb</span>
+            <span class="bar-leg"><span class="bar-dot" style="background:#c47c28;"></span>Starch</span>
+            <span class="bar-leg"><span class="bar-dot" style="background:#6b9e6b;"></span>Flavor</span>
+          </div>
+        </div>
+
+        <div class="macro-row">
+          <div class="macro-card"><div class="macro-num" id="m-protein">0g</div><div class="macro-lbl">Protein</div></div>
+          <div class="macro-card"><div class="macro-num" id="m-carbs">0g</div><div class="macro-lbl">Carbs</div></div>
+          <div class="macro-card"><div class="macro-num" id="m-fat">0g</div><div class="macro-lbl">Fat</div></div>
+        </div>
+
+        <div class="bowl-rows">
+          <div class="bowl-row"><div class="bowl-dot"></div><span class="bowl-lbl">Protein</span><span class="bowl-val" id="prev-protein"><span class="bowl-empty">Pick a protein above</span></span><span class="bowl-cal" id="cals-protein"></span></div>
+          <div class="bowl-row"><div class="bowl-dot"></div><span class="bowl-lbl">Carb</span><span class="bowl-val" id="prev-carb"><span class="bowl-empty">Pick a light carb</span></span><span class="bowl-cal" id="cals-carb"></span></div>
+          <div class="bowl-row"><div class="bowl-dot opt"></div><span class="bowl-lbl">Starch</span><span class="bowl-val" id="prev-starch"><span class="bowl-empty">Optional</span></span><span class="bowl-cal" id="cals-starch"></span></div>
+          <div class="bowl-row"><div class="bowl-dot"></div><span class="bowl-lbl">Flavor</span><span class="bowl-val" id="prev-flavor"><span class="bowl-empty">Pick a flavor</span></span><span class="bowl-cal" id="cals-flavor"></span></div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-ghost" onclick="clearAll()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-recipes" class="screen">
+      <p style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#999;margin-bottom:12px;">Tap any recipe to load it</p>
+      <div class="recipe-grid" id="recipe-list"></div>
+    </div>
+
+    <div id="tab-tips" class="screen">
+      <div class="tips-grid">
+        <div class="tip-highlight">
+          <p><strong>The goal is NOT to eat as little as possible.</strong> It's to put as much on your plate as possible while hitting your numbers. You ate MORE food during your weight loss journey than before — you just ate smarter.</p>
+        </div>
+        <div class="tip-card"><h4>Cook protein in bulk</h4><p>Meal prep the protein only. Everything else assembles in minutes from there — no excuses.</p></div>
+        <div class="tip-card"><h4>Frozen veggies count</h4><p>Steamable bags take 3 minutes. There is no legitimate reason to skip the light carb.</p></div>
+        <div class="tip-card"><h4>Season your food</h4><p>Seasonings transform the flavor for basically zero calories. This is non-negotiable.</p></div>
+        <div class="tip-card"><h4>Use it at restaurants</h4><p>Chipotle, Qdoba, etc. Same equation, different counter. Same results.</p></div>
+        <div class="tip-card"><h4>Variety is the long game</h4><p>You're not a dog. You can't eat the same thing for months on end. Experiment.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAPTURE -->
+  <div class="reveal" id="signup" style="background:var(--navy);border-radius:16px;padding:2.5rem 2rem;text-align:center;margin-bottom:4rem;">
+    <h2 style="font-size:1.75rem;font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:.75rem;">Bigg Bowls help, but it's just the start.</h2>
+    <p style="font-size:.9rem;font-weight:300;color:var(--muted);max-width:420px;margin:0 auto 1.75rem;line-height:1.7;"><br>Now you have one of best tools for fat loss nutrition, but you need to ask yourself why you needed it in the first place. Why has this been such an up and down journey for you?<br>The constant starting and stopping isn't a YOU problem. It's a sign that there's more too it than diet or exercise. If you don't listen to that sign, you'll let another year go by, making it even harder to lose the weight next time.<br><br>There's never a perfect time to start, I started my 110lb journey, on a random Friday in April. That's why I built my program on simplicity and repeatability.<br><br>Imagine liking the way you feel in your own skin.<br>Imagine maintaining your weight loss, WITHOUT tracking calories or stressing about food constantly.<br>Imagine knowing exactly what to do, in every scenario. Even when the schedule goes side ways.<br><br>The Bigg Fella System does that for you, and hundreds of other Bigg Fella across the globe.<br>If you want hundreds of other systems and bulletproof frameworks proven to bring guys like you permanent progress, DM me "SIMPLE" on <a href="https://www.instagram.com/thebiggestfella__/" target="_blank" style="color:var(--red);text-decoration:underline;">Instagram</a>.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p style="font-size:1.1rem;font-weight:900;color:var(--cream);margin-bottom:.375rem;">Bigg <strong>Fella</strong></p>
+  <p>Built for bigger guys (250+ lbs) who are done with diets that don't work.</p>
+</footer>
+
+<!-- Tabler Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<script>
+const C={
+  protein:[
+    {n:"Ground Beef (93/7)",cal:220,p:26,c:0,f:12},
+    {n:"Ground Turkey",cal:200,p:28,c:0,f:10},
+    {n:"Chicken Breast",cal:185,p:35,c:0,f:4},
+    {n:"Chicken Thighs",cal:210,p:28,c:0,f:11},
+    {n:"Tilapia",cal:145,p:30,c:0,f:3},
+    {n:"Cod",cal:130,p:28,c:0,f:1},
+    {n:"Salmon",cal:240,p:34,c:0,f:12},
+    {n:"Canned Tuna",cal:130,p:28,c:0,f:1},
+    {n:"Shrimp",cal:120,p:23,c:1,f:2},
+    {n:"Eggs (3)",cal:210,p:18,c:2,f:15},
+    {n:"Egg Whites",cal:100,p:21,c:2,f:1},
+    {n:"Deli Turkey",cal:90,p:17,c:2,f:2},
+    {n:"Greek Yogurt",cal:130,p:22,c:9,f:0},
+    {n:"Cottage Cheese",cal:110,p:14,c:6,f:2},
+    {n:"Tofu",cal:140,p:15,c:4,f:8},
+    {n:"Ground Chicken",cal:195,p:27,c:0,f:10},
+    {n:"Rotisserie Chicken",cal:200,p:30,c:0,f:9},
+    {n:"Sirloin Steak",cal:210,p:34,c:0,f:8},
+    {n:"Pork Tenderloin",cal:160,p:28,c:0,f:5},
+    {n:"Turkey Bacon",cal:100,p:12,c:1,f:5},
+    {n:"Protein Powder",cal:130,p:25,c:5,f:2},
+    {n:"Beef Jerky",cal:120,p:16,c:7,f:3},
+  ],
+  carb:[
+    {n:"Green Beans",cal:40,p:2,c:9,f:0},
+    {n:"Broccoli",cal:55,p:4,c:11,f:1},
+    {n:"Cauliflower",cal:40,p:3,c:8,f:0},
+    {n:"Zucchini",cal:35,p:2,c:7,f:0},
+    {n:"Bell Peppers",cal:45,p:2,c:10,f:0},
+    {n:"Brussels Sprouts",cal:60,p:4,c:12,f:1},
+    {n:"Carrots",cal:50,p:1,c:12,f:0},
+    {n:"Spinach",cal:20,p:2,c:3,f:0},
+    {n:"Kale",cal:35,p:3,c:7,f:0},
+    {n:"Cucumber",cal:20,p:1,c:4,f:0},
+    {n:"Celery",cal:15,p:1,c:3,f:0},
+    {n:"Tomatoes",cal:30,p:1,c:6,f:0},
+    {n:"Mushrooms",cal:25,p:2,c:4,f:0},
+    {n:"Asparagus",cal:30,p:3,c:6,f:0},
+    {n:"Cabbage",cal:30,p:2,c:7,f:0},
+    {n:"Snap Peas",cal:40,p:2,c:8,f:0},
+    {n:"Stir Fry Mix",cal:50,p:3,c:10,f:0},
+    {n:"Edamame",cal:90,p:8,c:8,f:4},
+    {n:"Corn",cal:80,p:3,c:18,f:1},
+    {n:"Strawberries",cal:50,p:1,c:12,f:0},
+    {n:"Blueberries",cal:85,p:1,c:21,f:0},
+    {n:"Mixed Berries",cal:65,p:1,c:16,f:0},
+    {n:"Butternut Squash",cal:65,p:1,c:17,f:0},
+  ],
+  starch:[
+    {n:"White Rice",cal:200,p:4,c:44,f:0},
+    {n:"Brown Rice",cal:215,p:5,c:45,f:2},
+    {n:"Sweet Potatoes",cal:180,p:3,c:41,f:0},
+    {n:"Potatoes",cal:160,p:4,c:37,f:0},
+    {n:"Oatmeal",cal:150,p:5,c:27,f:3},
+    {n:"Protein Pasta",cal:190,p:14,c:32,f:2},
+    {n:"Shirataki Noodles",cal:20,p:1,c:3,f:0},
+    {n:"Black Beans",cal:170,p:11,c:32,f:1},
+    {n:"Chickpeas",cal:180,p:10,c:30,f:3},
+    {n:"Quinoa",cal:220,p:8,c:39,f:4},
+    {n:"Lentils",cal:170,p:13,c:30,f:1},
+    {n:"Whole Grain Bread",cal:140,p:6,c:28,f:2},
+    {n:"Couscous",cal:175,p:6,c:36,f:0},
+    {n:"Cauliflower Rice",cal:50,p:3,c:9,f:0},
+    {n:"Grits",cal:150,p:3,c:32,f:1},
+    {n:"Barley",cal:195,p:4,c:44,f:1},
+  ],
+  flavor:[
+    {n:"Hot Sauce",cal:5,p:0,c:1,f:0},
+    {n:"Soy Sauce",cal:15,p:2,c:2,f:0},
+    {n:"Salsa",cal:20,p:1,c:4,f:0},
+    {n:"Sriracha",cal:15,p:0,c:3,f:0},
+    {n:"Buffalo Sauce",cal:25,p:0,c:2,f:2},
+    {n:"SF BBQ Sauce",cal:20,p:0,c:5,f:0},
+    {n:"Curry Sauce",cal:60,p:1,c:6,f:4},
+    {n:"Yellow Mustard",cal:10,p:1,c:1,f:0},
+    {n:"Honey Mustard",cal:30,p:0,c:5,f:1},
+    {n:"Balsamic Vinegar",cal:20,p:0,c:5,f:0},
+    {n:"Avocado",cal:115,p:1,c:6,f:11},
+    {n:"Kimchi",cal:20,p:1,c:4,f:0},
+    {n:"Jalapeños",cal:5,p:0,c:1,f:0},
+    {n:"Pickles",cal:10,p:0,c:2,f:0},
+    {n:"Taco Seasoning",cal:10,p:0,c:2,f:0},
+    {n:"Cajun Seasoning",cal:8,p:0,c:2,f:0},
+    {n:"Lemon Pepper",cal:8,p:0,c:2,f:0},
+    {n:"Salt / Pepper",cal:0,p:0,c:0,f:0},
+    {n:"Garlic",cal:15,p:1,c:3,f:0},
+    {n:"Cilantro",cal:2,p:0,c:0,f:0},
+    {n:"Hummus",cal:70,p:3,c:6,f:4},
+    {n:"Yogurt Ranch",cal:40,p:2,c:3,f:2},
+  ]
+};
+
+const recipes=[
+  {name:"Cheeseburger Bowl",protein:"Ground Beef (93/7)",carb:"Cucumber",starch:"Protein Pasta",flavor:"Yellow Mustard",desc:"Lean beef · pasta · mustard · pickles"},
+  {name:"Butter Chicken Curry",protein:"Chicken Breast",carb:"Stir Fry Mix",starch:"White Rice",flavor:"Curry Sauce",desc:"Chicken · mixed veg · rice · curry"},
+  {name:"Tuna Bowl",protein:"Canned Tuna",carb:"Cucumber",starch:"White Rice",flavor:"Sriracha",desc:"Tuna · cucumber · rice · sriracha"},
+  {name:"Burrito Bowl",protein:"Ground Beef (93/7)",carb:"Bell Peppers",starch:"Black Beans",flavor:"Salsa",desc:"Beef · peppers · beans · salsa"},
+  {name:"Greek Yogurt Parfait",protein:"Greek Yogurt",carb:"Blueberries",starch:"Oatmeal",flavor:"Honey Mustard",desc:"Yogurt · berries · oats · honey"},
+  {name:"Beef & Broccoli",protein:"Sirloin Steak",carb:"Broccoli",starch:"Shirataki Noodles",flavor:"Soy Sauce",desc:"Steak · broccoli · noodles · soy"},
+  {name:"Breakfast Scramble",protein:"Eggs (3)",carb:"Bell Peppers",starch:"Potatoes",flavor:"Hot Sauce",desc:"Eggs · peppers · potato · hot sauce"},
+  {name:"Salmon Bowl",protein:"Salmon",carb:"Asparagus",starch:"Brown Rice",flavor:"Soy Sauce",desc:"Salmon · asparagus · rice · soy"},
+];
+
+const sel={protein:null,carb:null,starch:null,flavor:null};
+
+function findItem(cat,name){return C[cat].find(x=>x.n===name);}
+
+function renderTags(cat){
+  const el=document.getElementById('tags-'+cat);
+  el.innerHTML='';
+  C[cat].forEach(item=>{
+    const t=document.createElement('span');
+    t.className='tag'+(cat==='starch'?' opt':'')+(sel[cat]===item.n?' selected':'');
+    t.textContent=item.n;
+    t.onclick=()=>{sel[cat]=sel[cat]===item.n?null:item.n;renderTags(cat);updatePreview();};
+    el.appendChild(t);
+  });
+}
+
+function updatePreview(){
+  const cats=['protein','carb','starch','flavor'];
+  const labels={protein:'Pick a protein above',carb:'Pick a light carb',starch:'Optional',flavor:'Pick a flavor'};
+  let totCal=0,totP=0,totC=0,totF=0;
+  const segCals={protein:0,carb:0,starch:0,flavor:0};
+  cats.forEach(cat=>{
+    const ve=document.getElementById('prev-'+cat);
+    const ce=document.getElementById('cals-'+cat);
+    if(sel[cat]){
+      const item=findItem(cat,sel[cat]);
+      if(item){
+        ve.innerHTML=sel[cat];ve.style.color='var(--cream)';
+        ce.textContent=item.cal+' cal';
+        totCal+=item.cal;totP+=item.p;totC+=item.c;totF+=item.f;
+        segCals[cat]=item.cal;
+      }
+    } else {
+      ve.innerHTML='<span class="bowl-empty">'+labels[cat]+'</span>';
+      ce.textContent='';
+    }
+  });
+  document.getElementById('total-cals').textContent=Math.round(totCal);
+  document.getElementById('m-protein').textContent=Math.round(totP)+'g';
+  document.getElementById('m-carbs').textContent=Math.round(totC)+'g';
+  document.getElementById('m-fat').textContent=Math.round(totF)+'g';
+  const total=totCal||1;
+  ['protein','carb','starch','flavor'].forEach(cat=>{
+    document.getElementById('bar-'+cat).style.width=Math.round(segCals[cat]/total*100)+'%';
+  });
+}
+
+function clearAll(){
+  Object.keys(sel).forEach(k=>sel[k]=null);
+  ['protein','carb','starch','flavor'].forEach(renderTags);
+  updatePreview();
+}
+
+function openSignup(){document.getElementById('signup').scrollIntoView({behavior:'smooth'});}
+
+function submitEmail(){
+  const email=document.getElementById('email-input').value;
+  if(!email||!email.includes('@')){document.getElementById('email-input').style.borderColor='#ba2f36';return;}
+  document.getElementById('signup-form').innerHTML='<p style="color:#6b9e6b;font-weight:700;font-size:1rem;padding:1rem 0;">You\'re in. Check your inbox.</p>';
+}
+
+function loadRecipes(){
+  const list=document.getElementById('recipe-list');
+  list.innerHTML='';
+  recipes.forEach(r=>{
+    const totalCal=['protein','carb','starch','flavor'].reduce((s,cat)=>{
+      const item=C[cat].find(x=>x.n===r[cat]);return s+(item?item.cal:0);
+    },0);
+    const card=document.createElement('div');
+    card.className='recipe-card';
+    card.innerHTML='<div><h4>'+r.name+'</h4><p>'+r.desc+'</p></div><span class="recipe-cal-badge">~'+Math.round(totalCal)+' cal</span>';
+    card.onclick=()=>{
+      sel.protein=r.protein;sel.carb=r.carb;sel.starch=r.starch;sel.flavor=r.flavor;
+      ['protein','carb','starch','flavor'].forEach(renderTags);
+      updatePreview();showTab('builder');
+    };
+    list.appendChild(card);
+  });
+}
+
+function showTab(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const tabs=['builder','recipes','tips'];
+  document.querySelectorAll('.tab')[tabs.indexOf(id)].classList.add('active');
+}
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+['protein','carb','starch','flavor'].forEach(renderTags);
+loadRecipes();
+updatePreview();
+</script>
+</body>
+</html>
